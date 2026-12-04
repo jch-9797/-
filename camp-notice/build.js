@@ -5,18 +5,53 @@ const fs = require('fs');
 const path = require('path');
 
 const ACCOUNT = '3333-26-2755796';
+const CONTACT = '010-9797-4396';
+const MONTH = '12월';
 const img = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'images', f)).toString('base64');
 
-const camps = {
-  sat: {
+const SAT = { color: '#1f5f73', soft: '#eaf2f4', dark: '#16485a', image: 'sat.png' };
+const SUN = { color: '#d9692b', soft: '#fbeadf', dark: '#b4521c', image: 'sun.png' };
+
+const sunCommon = (price, who) => ({
+  ...SUN,
+  day: '일요일 캠프', name: '공존',
+  tagline: '5세부터 20세까지, 함께 어울리는 통합 수업',
+  price, priceNote: who ? `1회 · ${who}` : '1회 (2시간 연강)',
+  badge: who ? `일요일 캠프 · ${who}` : '일요일 캠프',
+  lead: ['게으름에서 멀어지는 통합 수업입니다.', '5세부터 20세까지 한자리에서 함께합니다.'],
+  datesTitle: `${MONTH} 일정`,
+  dates: [['12월 6일', '일요일'], ['12월 20일', '일요일']],
+  datesNote: '날짜마다 1회씩 따로 신청합니다. 원하는 날짜를 골라 신청해 주세요.',
+  steps: [],
+  tags: ['2시간 연강', '5~20세', '공놀이', '음식 나눠 먹기', '작은 미션 1개'],
+  rulesTitle: '수업 안내',
+  rules: [
+    "'공존'을 키워드로, 서로 다른 나이의 아이들이 함께 지냅니다.",
+    '학교에서 공놀이를 하고, 음식을 나누어 먹습니다.',
+    '작은 미션이 하나 있습니다. 일요일인 만큼 <b>무겁지 않게</b> 진행합니다.',
+    `참가비는 <b>1회 ${price}</b>${who ? `(${who})` : ''}입니다. 두 날 모두 참여하면 2회분입니다.`,
+  ],
+  msg: [
+    ['sec', '일요일 캠프 「공존」', `1회 ${price}`],
+    ...(who ? [['row', `<b>${who}</b> 참가비 안내입니다.`]] : []),
+    ['row', '일정: <b>12월 6일(일), 12월 20일(일)</b>'],
+    ['row', '날짜마다 1회씩 따로 신청합니다. 원하는 날짜를 골라 신청해 주세요. (두 날 모두 참여 시 2회분)'],
+    ['row', "2시간 연강. '공존'을 키워드로, 게으름에서 멀어지는 통합 수업입니다."],
+    ['row', '5세~20세가 함께, 학교에서 공놀이를 하고 음식을 나누어 먹습니다.'],
+    ['row', '작은 미션이 하나 있습니다. 일요일인 만큼 무겁지 않게 진행합니다.'],
+  ],
+});
+
+const camps = [
+  {
+    ...SAT,
     file: '토요일캠프',
-    color: '#1f5f73', soft: '#eaf2f4', dark: '#16485a',
-    image: 'sat.png',
-    day: '토요일 캠프', name: '실행',
+    day: '토요일 캠프', name: '실행', badge: '토요일 캠프',
     tagline: '계획하고, 직접 떠나는 또래 여행 수업',
     price: '20만 원', priceNote: '2회 과정',
     lead: ['한곳에 머물지 않는 수업입니다.', '또래와 이야기를 나누며 함께 떠나는 여행 수업입니다.'],
-    steps: [['1회차', '계획 수업'], ['2회차', '계획 실행']],
+    datesTitle: '', dates: [], datesNote: '',
+    steps: [['1회차 · 12월 5일(토)', '계획 수업'], ['2회차 · 12월 19일(토)', '계획 실행']],
     tags: [],
     rulesTitle: '참석 안내',
     rules: [
@@ -29,7 +64,8 @@ const camps = {
     ],
     msg: [
       ['sec', '토요일 캠프 「실행」', '2회 · 총 20만 원'],
-      ['row', '1회차 계획 수업 → 2회차 계획 실행'],
+      ['row', '1회차 <b>12월 5일(토)</b> 계획 수업'],
+      ['row', '2회차 <b>12월 19일(토)</b> 계획 실행'],
       ['row', '한곳에 머물지 않는 수업입니다. 또래와 이야기를 나누며 함께 떠나는 여행 수업입니다.'],
       ['row', '멀리 가는 캠프라 <b>혼자 버스를 탈 수 있는 초등 고학년부터</b> 참여할 수 있습니다.'],
       ['note', '※ 참석 안내'],
@@ -40,53 +76,15 @@ const camps = {
       ['row', '대기 학생이 많아 바로 등록은 어렵지만, 대기 신청은 가능합니다.'],
     ],
   },
-  sun: {
-    file: '일요일캠프',
-    color: '#d9692b', soft: '#fbeadf', dark: '#b4521c',
-    image: 'sun.png',
-    day: '일요일 캠프', name: '공존',
-    tagline: '5세부터 20세까지, 함께 어울리는 통합 수업',
-    price: '15만 원', priceNote: '1회 · 센터 수업 학생 10만 원',
-    lead: ['게으름에서 멀어지는 통합 수업입니다.', '5세부터 20세까지 한자리에서 함께합니다.'],
-    steps: [],
-    tags: ['2시간 연강', '5~20세', '공놀이', '음식 나눠 먹기', '작은 미션 1개'],
-    rulesTitle: '수업 안내',
-    rules: [
-      "'공존'을 키워드로, 서로 다른 나이의 아이들이 함께 지냅니다.",
-      '학교에서 공놀이를 하고, 음식을 나누어 먹습니다.',
-      '작은 미션이 하나 있습니다. 일요일인 만큼 <b>무겁지 않게</b> 진행합니다.',
-      '참가비는 1회 15만 원이며, <b>센터 수업 학생은 1회 10만 원</b>입니다.',
-    ],
-    msg: [
-      ['sec', '일요일 캠프 「공존」', '1회 15만 원'],
-      ['row', '2시간 연강 (센터 수업 학생은 <b>1회 10만 원</b>)'],
-      ['row', "'공존'을 키워드로, 게으름에서 멀어지는 통합 수업입니다."],
-      ['row', '5세~20세가 함께, 학교에서 공놀이를 하고 음식을 나누어 먹습니다.'],
-      ['row', '작은 미션이 하나 있습니다. 일요일인 만큼 무겁지 않게 진행합니다.'],
-    ],
-  },
-};
+  { file: '일요일캠프_15만원', ...sunCommon('15만 원', '') },
+  { file: '일요일캠프_10만원_센터학생', ...sunCommon('10만 원', '센터 수업 학생') },
+];
 
 const baseCss = `
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Pretendard', sans-serif; color: #2b2a28; word-break: keep-all; }
   b { font-weight: 700; }
 `;
-
-const payPoster = (c) => `
-  <section class="pay">
-    <div class="pay-top">
-      <div>
-        <div class="k">입금 계좌</div>
-        <div class="bank">카카오뱅크 <span>${ACCOUNT}</span></div>
-      </div>
-      <div class="holder"><div class="k">예금주</div><b>드러나다</b></div>
-    </div>
-    <div class="pay-notes">
-      <div class="pn"><span class="dot"></span>입금자명은 <b>아이 이름</b>으로 해 주세요.</div>
-      <div class="pn"><span class="dot"></span><b>입금이 확인되어야 등록이 완료됩니다.</b></div>
-    </div>
-  </section>`;
 
 function poster(c) {
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>${baseCss}
@@ -100,15 +98,18 @@ function poster(c) {
   h1 { font-size: 96px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
   h1 em { font-style: normal; color: ${c.color}; }
   .tagline { font-size: 32px; font-weight: 600; color: #6b6355; margin-top: 18px; }
-  .price { text-align: right; }
+  .price { text-align: right; flex: none; }
   .price b { font-size: 72px; font-weight: 800; color: ${c.color}; letter-spacing: -0.02em; }
   .price small { display: block; font-size: 26px; font-weight: 600; color: #6b6355; margin-top: 4px; }
   .card { background: #fff; border-radius: 36px; margin-top: 48px; padding: 48px 52px 50px; }
   .lead { font-size: 34px; font-weight: 600; line-height: 1.55; }
-  .steps { display: flex; gap: 20px; margin-top: 30px; }
-  .step { flex: 1; border-radius: 22px; padding: 24px 28px; background: ${c.soft}; }
-  .step .n { font-size: 24px; font-weight: 700; color: ${c.color}; }
-  .step .t { font-size: 38px; font-weight: 800; margin-top: 4px; }
+  .steps, .dates { display: flex; gap: 20px; margin-top: 30px; }
+  .step, .date { flex: 1; border-radius: 22px; padding: 26px 30px; background: ${c.soft}; }
+  .step .n { font-size: 26px; font-weight: 700; color: ${c.color}; }
+  .step .t { font-size: 40px; font-weight: 800; margin-top: 6px; }
+  .date .d { font-size: 46px; font-weight: 800; color: ${c.dark}; letter-spacing: -0.01em; }
+  .date .w { font-size: 26px; font-weight: 700; color: ${c.color}; margin-top: 2px; }
+  .dnote { font-size: 27px; color: #6b6355; margin-top: 16px; }
   .tags { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
   .tag { font-size: 28px; font-weight: 700; color: ${c.dark}; background: ${c.soft}; border-radius: 999px; padding: 12px 26px; }
   .label { font-size: 26px; font-weight: 800; margin-top: 40px; color: ${c.color}; }
@@ -128,22 +129,35 @@ function poster(c) {
   .pn + .pn { margin-top: 6px; }
   .pn b { color: #f2d06b; font-weight: 800; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #f2d06b; margin-right: 16px; vertical-align: middle; }
-  .foot { text-align: center; font-size: 26px; color: #8a7f6c; margin-top: 36px; }
+  .contact { margin-top: 28px; background: #fff; border-radius: 28px; padding: 30px 52px;
+    display: flex; justify-content: space-between; align-items: center; }
+  .contact .k { color: #8a7f6c; font-size: 28px; font-weight: 700; }
+  .contact b { font-size: 44px; font-weight: 800; letter-spacing: 0.01em; }
   </style></head><body><div class="page">
-    <div class="hero"><img src="${img(c.image)}"><div class="badge">${c.day}</div></div>
+    <div class="hero"><img src="${img(c.image)}"><div class="badge">${c.badge}</div></div>
     <div class="head">
-      <div><h1>${c.day.replace(' 캠프', '')} 캠프 <em>「${c.name}」</em></h1><p class="tagline">${c.tagline}</p></div>
+      <div><h1>${c.day} <em>「${c.name}」</em></h1><p class="tagline">${c.tagline}</p></div>
       <div class="price"><b>${c.price}</b><small>${c.priceNote}</small></div>
     </div>
     <section class="card">
       <p class="lead">${c.lead.join('<br>')}</p>
       ${c.steps.length ? `<div class="steps">${c.steps.map(([n, t]) => `<div class="step"><div class="n">${n}</div><div class="t">${t}</div></div>`).join('')}</div>` : ''}
+      ${c.dates.length ? `<div class="label">${c.datesTitle}</div><div class="dates" style="margin-top:14px">${c.dates.map(([d, w]) => `<div class="date"><div class="d">${d}</div><div class="w">${w}</div></div>`).join('')}</div><p class="dnote">${c.datesNote}</p>` : ''}
       ${c.tags.length ? `<div class="tags">${c.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
       <div class="label">${c.rulesTitle}</div>
       <ul>${c.rules.map((r) => `<li>${r}</li>`).join('')}</ul>
     </section>
-    ${payPoster(c)}
-    <p class="foot">궁금한 점은 편하게 문의해 주세요.</p>
+    <section class="pay">
+      <div class="pay-top">
+        <div><div class="k">입금 계좌</div><div class="bank">카카오뱅크 <span>${ACCOUNT}</span></div></div>
+        <div class="holder"><div class="k">예금주</div><b>드러나다</b></div>
+      </div>
+      <div class="pay-notes">
+        <div class="pn"><span class="dot"></span>입금자명은 <b>아이 이름</b>으로 해 주세요.</div>
+        <div class="pn"><span class="dot"></span><b>입금이 확인되어야 등록이 완료됩니다.</b></div>
+      </div>
+    </section>
+    <section class="contact"><span class="k">문의</span><b>${CONTACT}</b></section>
   </div></body></html>`;
 }
 
@@ -177,13 +191,14 @@ function message(c) {
   .pay .warn { margin-top: 20px; padding-top: 18px; border-top: 2px dashed #d8d1c3; font-size: 30px; line-height: 1.65; }
   .pay .warn b { color: #c0392b; }
   .end { margin-top: 40px; }
+  .end b { font-weight: 800; }
   </style></head><body><div class="wrap">
     <div class="top"><div class="avatar">드</div><div><div class="who">드러나다</div><div class="meta">${c.day} 안내</div></div></div>
     <div class="bubble">
       <img src="${img(c.image)}">
       <div class="txt">
-        <div class="title">[${c.day} 「${c.name}」 안내]</div>
-        안녕하세요, ${c.day} 안내드립니다.
+        <div class="title">[${MONTH} ${c.day} 「${c.name}」 안내]</div>
+        안녕하세요, ${MONTH} ${c.day} 안내드립니다.
         ${lines}
         <div class="pay">
           <div class="k">입금 계좌</div>
@@ -191,15 +206,16 @@ function message(c) {
           <div class="a">${ACCOUNT}</div>
           <div class="warn">· 입금자명은 <b>아이 이름</b>으로 해 주세요.<br>· <b>입금이 확인되어야 등록이 완료됩니다.</b></div>
         </div>
-        <p class="end">문의 사항은 편하게 연락 주세요.<br>감사합니다.</p>
+        <p class="end">문의: <b>${CONTACT}</b><br>감사합니다.</p>
       </div>
     </div>
   </div></body></html>`;
 }
 
 (async () => {
+  for (const f of fs.readdirSync(__dirname)) if (f.endsWith('.png')) fs.unlinkSync(path.join(__dirname, f));
   const browser = await chromium.launch();
-  for (const c of Object.values(camps)) {
+  for (const c of camps) {
     for (const [kind, fn, width] of [['안내문', poster, 1240], ['안내문자', message, 1080]]) {
       const page = await browser.newPage({ viewport: { width, height: 800 } });
       await page.setContent(fn(c), { waitUntil: 'load' });
