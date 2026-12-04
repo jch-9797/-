@@ -74,6 +74,28 @@ td.blank{height:46px}
 
 .warn{background:var(--red-soft);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .warn ul{padding-left:20px}
+.slip{border:1.5px dashed var(--muted)}
+
+@page{size:A4;margin:12mm}
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+    --bg:#ffffff; --surface:#ffffff; --ink:#2a1f22; --muted:#5f5356; --line:#d9cecb;
+    --red:#c2362f; --red-soft:#f8e3e0; --teal:#1b7a6c; --teal-soft:#dcefeb; --glass:#eef2f3; color-scheme:light }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:12px;line-height:1.5}
+  .wrap{max-width:none;padding:0;gap:18px}
+  h1{font-size:36px} h2{font-size:19px;break-after:avoid} .caption{font-size:17px}
+  .top{grid-template-columns:1fr 130px}
+  section{gap:10px}
+  .step{padding:8px 0;gap:14px;grid-template-columns:78px 1fr;break-inside:avoid}
+  .wrap{gap:14px}
+  .step > div{gap:6px}
+  .cards{gap:6px} .card{padding:8px 10px;gap:3px;break-inside:avoid} .card .then{font-size:11.5px}
+  .goal,.story,.warn{padding:12px 14px;break-inside:avoid}
+  tr{break-inside:avoid} td.blank{height:24px} th,td{padding:6px 10px}
+  .check{gap:2px 20px} .check label{padding:3px 0}
+  .check input{-webkit-appearance:none;appearance:none;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px}
+}
 </style>
 
 <div class="wrap">
@@ -85,7 +107,7 @@ td.blank{height:46px}
       <p>센터 곳곳에 숨은 빨간 방울을 찾아 투명한 병 하나를 채운다. 마지막에는 병 둘레에 빨간 손도장을 찍어 12월 전시에 걸 "우리 반 빨간 나무"를 만든다.</p>
       <ul class="facts">
         <li>50분</li>
-        <li>4–6명</li>
+        <li>6명 · 세 짝</li>
         <li>2층 → 3층 → 4층</li>
         <li>물 없음 · 실내만</li>
       </ul>
@@ -105,7 +127,7 @@ td.blank{height:46px}
     </svg>
   </header>
 
-  <p class="assume">인원과 시간을 몰라 4–6명, 50분으로 잡았습니다. 12월 아침 옥상은 저학년에게 춥고, 젖은 손은 더 춥습니다. 그래서 물 대신 빨간 방울(폼폼)을 쓰고 실내에서만 합니다.</p>
+  <p class="assume">12월 아침 옥상은 저학년에게 춥고, 젖은 손은 더 춥다. 그래서 물 대신 빨간 방울(폼폼)을 쓰고 실내에서만 한다.</p>
 
   <div class="goal">
     <p class="eyebrow">이번 수업에 볼 것 하나</p>
@@ -151,7 +173,7 @@ td.blank{height:46px}
             <li>수업 전에 숨겨 둔 빨간 방울 40개를 찾는다.</li>
             <li>바구니는 하나. 바구니 지킴이 한 명이 들고 다닌다.</li>
             <li>한 번에 한 개만. 찾으면 바구니에 넣고 나서 다시 찾는다.</li>
-            <li>바구니 지킴이는 3분마다 바뀐다. 타이머가 울리면 지킴이가 다음 친구에게 바구니를 건네며 "부탁해" 하고 말한다.</li>
+            <li>바구니 지킴이는 2분마다 바뀐다. 12분이면 여섯 명이 한 번씩 지킴이가 된다. 타이머가 울리면 지킴이가 다음 친구에게 바구니를 건네며 "부탁해" 하고 말한다.</li>
           </ul>
           <p class="muted">"한 번에 한 개"가 핵심이다. 빠른 아이가 한꺼번에 쓸어 가는 것을 막고, 바구니까지 왔다 갔다 하는 동안 친구들과 몸이 섞인다.</p>
         </div>
@@ -172,7 +194,7 @@ td.blank{height:46px}
           <ul>
             <li>병은 방 한쪽 끝, 바구니는 반대쪽 끝.</li>
             <li>두 명이 종이 접시 하나를 같이 잡고 방울 하나를 얹어 병까지 옮긴다. 손으로 방울을 잡으면 다시.</li>
-            <li>병에 넣고 오면 짝을 바꾼다. 홀수면 선생님이 짝이 된다.</li>
+            <li>여섯 명이라 세 짝이 동시에 움직인다. 병에 넣고 오면 짝을 바꾼다.</li>
             <li>병의 목표선을 넘으면 성공.</li>
           </ul>
           <p class="muted">혼자서는 못 하는 과제다. 짝이 빨리 가면 방울이 떨어진다. 속도를 맞추는 것을 말로 가르치지 않아도 접시가 가르친다.</p>
@@ -180,12 +202,12 @@ td.blank{height:46px}
       </div>
 
       <div class="step">
-        <div class="time">35–45분<small>3층</small></div>
+        <div class="time">35–43분<small>3층</small></div>
         <div>
           <p class="caption">우리 반 빨간 나무</p>
           <ul>
             <li>전지 가운데에 선생님이 갈색 크레파스로 나무 줄기만 그려 둔다.</li>
-            <li>빨간 물감에 손바닥을 찍어 나뭇잎을 만든다. 한 사람이 세 번까지.</li>
+            <li>빨간 물감에 손바닥을 찍어 나뭇잎을 만든다. 한 사람이 세 번까지, 여섯 명이면 잎이 열여덟 장.</li>
             <li>규칙 하나. 찍기 전에 옆 친구에게 "여기 찍어도 돼?" 하고 묻는다. 친구가 "응" 해야 찍는다.</li>
             <li>다 찍으면 손도장 옆에 이름 첫 글자를 쓴다.</li>
           </ul>
@@ -194,14 +216,15 @@ td.blank{height:46px}
       </div>
 
       <div class="step">
-        <div class="time">45–50분<small>4층</small></div>
+        <div class="time">43–50분<small>4층</small></div>
         <div>
           <p class="caption">따뜻한 컵, 병을 가운데 놓고</p>
-          <p>손을 씻고 기차로 4층. 따뜻한 보리차를 컵에 따라 주고, 병을 탁자 가운데 둔다. 사람이 아니라 병과 그림을 묻는다.</p>
+          <p>3층에서 손을 씻고(2분) 기차로 4층. 따뜻한 보리차를 컵에 따라 주고, 병을 탁자 가운데 둔다. 사람이 아니라 병과 그림을 묻는다.</p>
           <ul>
             <li>"빨간 방울 제일 많이 숨어 있던 데가 어디였어?"</li>
             <li>"접시 같이 들 때 누구랑 제일 잘 맞았어?"</li>
           </ul>
+          <p class="say">"다음 주에 버려도 되는 빨간 물건을 하나 가져와. 자랑하고 싶은 걸 가져와도 돼. 없으면 안 가져와도 괜찮아."<span>병 옆에 놓으며 말한다. 아래 가정 안내 쪽지를 나눠 준다.</span></p>
           <p>두 줄 인사로 끝낸다.</p>
         </div>
       </div>
@@ -240,6 +263,28 @@ td.blank{height:46px}
   </section>
 
   <section>
+    <h2>다음 주 가져올 것</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>버려도 되는 빨간 물건</h3>
+        <p class="then">병뚜껑, 포장지, 끈, 다 쓴 크레파스처럼 작품에 붙일 수 있는 것. 다음 주에 빨간 나무 둘레를 꾸미는 재료가 된다.</p>
+      </div>
+      <div class="card">
+        <h3>또는 자랑하고 싶은 것</h3>
+        <p class="then">다음 주 여는 판에서 한 사람씩 "자랑 한 바퀴"를 한다. 한 문장으로 소개하고, 친구 한 명이 질문 하나를 한다. 말하기와 듣기가 같이 들어 있다.</p>
+      </div>
+      <div class="card">
+        <h3>아무것도 안 가져온 아이</h3>
+        <p class="then">괜찮다고 미리 말했으니 탓하지 않는다. 선생님이 빨간 물건 몇 개를 담은 상자를 준비해 두고 하나 고르게 하거나, 자랑 한 바퀴에서 질문 담당을 맡긴다.</p>
+      </div>
+      <div class="card slip">
+        <h3>가정 안내 쪽지 (잘라서 보내기)</h3>
+        <p class="then">오늘 아이들이 센터에 숨은 빨간색을 찾아 병을 채우고, 손도장으로 빨간 나무를 만들었습니다. 다음 수업까지 집에서 버려도 되는 빨간 물건 하나 이상, 또는 아이가 자랑하고 싶은 물건 하나를 보내 주세요. 준비가 어려우면 보내지 않으셔도 됩니다. — 참사람발달치유센터</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <h2>관찰 기록</h2>
     <p class="muted">수업 직후 5분 안에, 한 아이당 한 칸만 채운다.</p>
     <div class="scroll">
@@ -267,12 +312,12 @@ td.blank{height:46px}
       <li><label><input type="checkbox" id="c1"><span>빨간 방울(폼폼) 40개<small>없으면 빨간 색종이를 구겨 공으로</small></span></label></li>
       <li><label><input type="checkbox" id="c2"><span>투명 병이나 통 1개<small>방울 30개쯤에 반이 차는 크기</small></span></label></li>
       <li><label><input type="checkbox" id="c3"><span>바구니 1개</span></label></li>
-      <li><label><input type="checkbox" id="c4"><span>종이 접시 3–4장</span></label></li>
+      <li><label><input type="checkbox" id="c4"><span>종이 접시 4장<small>세 짝에 하나씩, 여분 1</small></span></label></li>
       <li><label><input type="checkbox" id="c5"><span>전지 1장, 갈색 크레파스</span></label></li>
       <li><label><input type="checkbox" id="c6"><span>빨간 물감, 넓은 접시 1개<small>물감은 접시에 얇게 펴 둔다</small></span></label></li>
       <li><label><input type="checkbox" id="c7"><span>물티슈, 수건<small>손 씻는 곳까지 동선 확인</small></span></label></li>
       <li><label><input type="checkbox" id="c8"><span>마스킹테이프, 네임펜<small>목표선과 날짜</small></span></label></li>
-      <li><label><input type="checkbox" id="c9"><span>타이머<small>3분 반복</small></span></label></li>
+      <li><label><input type="checkbox" id="c9"><span>타이머<small>2분 반복</small></span></label></li>
       <li><label><input type="checkbox" id="c10"><span>보리차와 컵</span></label></li>
     </ul>
   </section>

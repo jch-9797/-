@@ -1,0 +1,9 @@
+{
+  "name": "silsa-build",
+  "private": true,
+  "description": "수업안을 홈페이지 페이지와 인쇄용 PDF로 만든다. 사용법: cd tools && npm install && node build.js",
+  "dependencies": {
+    "@fontsource/black-han-sans": "^5.0.0",
+    "@fontsource/ibm-plex-sans-kr": "^5.0.0"
+  }
+}

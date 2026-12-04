@@ -70,6 +70,26 @@ td.blank{height:46px}
 
 .warn{background:var(--brick-soft);border-radius:12px;padding:16px 18px}
 .warn ul{padding-left:20px}
+
+@page{size:A4;margin:12mm}
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+    --bg:#ffffff; --surface:#ffffff; --ink:#12313a; --muted:#4f646c; --line:#d3dfe0;
+    --mint:#1b8570; --mint-soft:#dff1ec; --brick:#a8432d; --brick-soft:#f6e4de; --water:#bfe0e8; color-scheme:light }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:12.5px;line-height:1.55}
+  .wrap{max-width:none;padding:0;gap:18px}
+  h1{font-size:36px} h2{font-size:19px;break-after:avoid} .caption{font-size:17px}
+  .top{grid-template-columns:1fr 130px}
+  section{gap:10px}
+  .step{padding:10px 0;gap:14px;grid-template-columns:78px 1fr;break-inside:avoid}
+  .step > div{gap:6px}
+  .cards{gap:8px} .card{padding:10px 12px;break-inside:avoid} .card .then{font-size:12px}
+  .goal,.warn{padding:12px 14px;break-inside:avoid}
+  tr{break-inside:avoid} td.blank{height:34px}
+  .check{gap:2px 20px} .check label{padding:3px 0}
+  .check input{-webkit-appearance:none;appearance:none;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px}
+}
 </style>
 
 <div class="wrap">
