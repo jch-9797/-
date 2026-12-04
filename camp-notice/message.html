@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px;
+    font-family: 'Pretendard', sans-serif;
+    background: #e9e6df;
+    color: #222;
+    word-break: keep-all;
+  }
+  .wrap { padding: 70px 60px 80px; }
+  .top {
+    display: flex; align-items: center; gap: 22px;
+    margin-bottom: 34px;
+  }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 28px;
+    background: #2b2a28; color: #f2d06b;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 800;
+  }
+  .who { font-size: 34px; font-weight: 700; }
+  .meta { font-size: 24px; color: #8a8478; margin-top: 4px; }
+  .bubble {
+    background: #fff; border-radius: 10px 44px 44px 44px;
+    padding: 56px 58px;
+    font-size: 32px; line-height: 1.7; color: #2a2926;
+  }
+  .title { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 26px; }
+  .sec {
+    font-size: 34px; font-weight: 800; margin-top: 44px; padding-bottom: 12px;
+    border-bottom: 3px solid; display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .sec span { font-size: 28px; font-weight: 700; }
+  .sat { color: #1f5f73; border-color: #1f5f73; }
+  .sun { color: #d9692b; border-color: #d9692b; }
+  p { margin-top: 16px; }
+  .row { margin-top: 6px; padding-left: 26px; text-indent: -26px; }
+  .row::before { content: "·"; display: inline-block; width: 26px; text-indent: 0; font-weight: 800; }
+  b { font-weight: 700; }
+  .note { font-size: 28px; font-weight: 700; margin-top: 24px; color: #555; }
+  .pay {
+    margin-top: 44px; background: #f6f3ec; border-radius: 24px; padding: 32px 36px;
+  }
+  .pay .k { font-size: 26px; font-weight: 700; color: #8a8478; }
+  .pay .v { font-size: 36px; font-weight: 800; margin-top: 6px; }
+  .pay .a { font-size: 32px; font-weight: 700; color: #b4521c; margin-top: 2px; }
+  .end { margin-top: 40px; }
+  .time { text-align: right; font-size: 22px; color: #8a8478; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="avatar">드</div>
+    <div>
+      <div class="who">드러나다</div>
+      <div class="meta">주말 캠프 안내</div>
+    </div>
+  </div>
+
+  <div class="bubble">
+    <div class="title">[주말 캠프 안내]</div>
+    안녕하세요, 주말 캠프 안내드립니다.
+
+    <div class="sec sat">토요일 캠프 「실행」<span>2회 · 총 20만 원</span></div>
+    <div class="row">1회차 계획 수업 → 2회차 계획 실행</div>
+    <div class="row">한곳에 머물지 않는 수업입니다. 또래와 이야기를 나누며 함께 떠나는 여행 수업입니다.</div>
+    <div class="row">멀리 가는 캠프라 <b>혼자 버스를 탈 수 있는 초등 고학년부터</b> 참여할 수 있습니다.</div>
+
+    <div class="note">※ 참석 안내</div>
+    <div class="row"><b>2회 모두 참석</b>해야 합니다.</div>
+    <div class="row">1회차(계획)에 못 오시면 다른 날 보강을 받으셔야 2회차에 참여할 수 있습니다.</div>
+    <div class="row">2회차(실행)는 개별 보강이 어려워 그 달에 꼭 참석해 주세요.</div>
+    <div class="row">공휴일 등이 겹치면 전체 일정을 옮기거나, 두 그룹으로 나누어 다른 날 진행할 수 있습니다.</div>
+    <div class="row">대기 학생이 많아 바로 등록은 어렵지만, 대기 신청은 가능합니다.</div>
+
+    <div class="sec sun">일요일 캠프 「공존」<span>1회 15만 원</span></div>
+    <div class="row">2시간 연강 (센터 수업 학생은 <b>10만 원</b>)</div>
+    <div class="row">'공존'을 키워드로, 게으름에서 멀어지는 통합 수업입니다.</div>
+    <div class="row">5세~20세가 함께, 학교에서 공놀이를 하고 음식을 나누어 먹습니다.</div>
+    <div class="row">작은 미션이 하나 있습니다. 일요일인 만큼 무겁지 않게 진행합니다.</div>
+
+    <div class="pay">
+      <div class="k">입금 계좌</div>
+      <div class="v">카카오뱅크 · 예금주 드러나다</div>
+      <div class="a">{{ACCOUNT}}</div>
+    </div>
+
+    <p class="end">문의 사항은 편하게 연락 주세요.<br>감사합니다.</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1240px;
+    font-family: 'Pretendard', sans-serif;
+    color: #2b2a28;
+    background: #f7f2e9;
+    word-break: keep-all;
+  }
+  .page { padding: 80px 80px 70px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 24px; font-weight: 600; letter-spacing: 0.08em;
+    color: #8a7f6c;
+    border: 2px solid #cfc5b2; border-radius: 999px;
+    padding: 8px 22px;
+  }
+  h1 {
+    font-size: 104px; font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.1; margin-top: 28px;
+  }
+  .sub {
+    font-size: 30px; font-weight: 500; color: #6b6355; margin-top: 18px;
+  }
+  .card {
+    background: #fff; border-radius: 36px;
+    margin-top: 56px; overflow: hidden;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.04);
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 40px 52px; color: #fff;
+  }
+  .sat .card-head { background: #1f5f73; }
+  .sun .card-head { background: #d9692b; }
+  .day { font-size: 26px; font-weight: 600; opacity: 0.85; }
+  .name { font-size: 64px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+  .price { text-align: right; }
+  .price b { font-size: 56px; font-weight: 800; letter-spacing: -0.02em; }
+  .price small { display: block; font-size: 24px; font-weight: 500; opacity: 0.9; margin-top: 6px; }
+  .card-body { padding: 40px 52px 48px; }
+  .lead {
+    font-size: 32px; font-weight: 600; line-height: 1.55; color: #2b2a28;
+  }
+  .steps { display: flex; gap: 20px; margin-top: 30px; }
+  .step {
+    flex: 1; border-radius: 22px; padding: 24px 28px;
+    background: #eaf2f4;
+  }
+  .step .n { font-size: 22px; font-weight: 700; color: #1f5f73; }
+  .step .t { font-size: 34px; font-weight: 800; margin-top: 4px; }
+  ul { list-style: none; margin-top: 30px; }
+  li {
+    position: relative; padding-left: 30px;
+    font-size: 27px; line-height: 1.6; color: #45423c; margin-top: 10px;
+  }
+  li::before {
+    content: ""; position: absolute; left: 4px; top: 17px;
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .sat li::before { background: #1f5f73; }
+  .sun li::before { background: #d9692b; }
+  li b { color: #2b2a28; font-weight: 700; }
+  .label {
+    font-size: 24px; font-weight: 700; letter-spacing: 0.04em;
+    margin-top: 36px; color: #1f5f73;
+  }
+  .tags { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+  .tag {
+    font-size: 26px; font-weight: 700; color: #b4521c;
+    background: #fbeadf; border-radius: 999px; padding: 10px 24px;
+  }
+  .pay {
+    margin-top: 56px; border-radius: 36px;
+    background: #2b2a28; color: #fff;
+    padding: 44px 52px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .pay .k { font-size: 24px; font-weight: 600; color: #bdb5a6; letter-spacing: 0.06em; }
+  .pay .bank { font-size: 46px; font-weight: 800; margin-top: 8px; letter-spacing: -0.01em; }
+  .pay .acct { font-size: 34px; font-weight: 600; margin-top: 6px; color: #f2d06b; }
+  .pay .holder { text-align: right; }
+  .pay .holder b { display: block; font-size: 52px; font-weight: 800; margin-top: 6px; }
+  .foot { text-align: center; font-size: 26px; color: #8a7f6c; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">WEEKEND CAMP</div>
+  <h1>주말 캠프 안내</h1>
+  <p class="sub">토요일엔 계획하고 떠나고, 일요일엔 함께 어울립니다.</p>
+
+  <section class="card sat">
+    <div class="card-head">
+      <div>
+        <div class="day">토요일 캠프</div>
+        <div class="name">실행</div>
+      </div>
+      <div class="price"><b>20만 원</b><small>2회 과정</small></div>
+    </div>
+    <div class="card-body">
+      <p class="lead">한곳에 머물지 않는 수업입니다.<br>또래와 이야기를 나누며 함께 떠나는 여행 수업입니다.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1회차</div><div class="t">계획 수업</div></div>
+        <div class="step"><div class="n">2회차</div><div class="t">계획 실행</div></div>
+      </div>
+      <div class="label">참석 안내</div>
+      <ul>
+        <li><b>2회 모두 참석</b>해야 합니다.</li>
+        <li>1회차(계획)에 빠지면 <b>다른 날 보강</b>을 받아야 2회차에 참여할 수 있습니다.</li>
+        <li>2회차(실행)는 여러 학생이 함께 움직여 <b>개별 보강이 어렵습니다.</b> 그 달에 꼭 참석해 주세요.</li>
+        <li>공휴일 등이 겹치면 전체 일정을 옮기거나, 두 그룹으로 나누어 다른 날 진행할 수 있습니다.</li>
+        <li>멀리 가는 캠프라 <b>혼자 버스를 탈 수 있는 초등 고학년부터</b> 참여할 수 있습니다.</li>
+        <li>대기 학생이 많아 바로 등록은 어렵지만, <b>대기 신청</b>은 가능합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card sun">
+    <div class="card-head">
+      <div>
+        <div class="day">일요일 캠프</div>
+        <div class="name">공존</div>
+      </div>
+      <div class="price"><b>15만 원</b><small>1회 · 센터 수업 학생 10만 원</small></div>
+    </div>
+    <div class="card-body">
+      <p class="lead">게으름에서 멀어지는 통합 수업입니다.<br>5세부터 20세까지 한자리에서 함께합니다.</p>
+      <div class="tags">
+        <span class="tag">2시간 연강</span>
+        <span class="tag">5~20세</span>
+        <span class="tag">공놀이</span>
+        <span class="tag">음식 나눠 먹기</span>
+        <span class="tag">작은 미션 1개</span>
+      </div>
+      <ul>
+        <li>학교에서 공놀이를 하고, 음식을 나누어 먹습니다.</li>
+        <li>작은 미션이 하나 있습니다. 일요일인 만큼 <b>무겁지 않게</b> 진행합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pay">
+    <div>
+      <div class="k">입금 계좌</div>
+      <div class="bank">카카오뱅크</div>
+      <div class="acct">{{ACCOUNT}}</div>
+    </div>
+    <div class="holder">
+      <div class="k">예금주</div>
+      <b>드러나다</b>
+    </div>
+  </section>
+
+  <p class="foot">궁금한 점은 편하게 문의해 주세요.</p>
+</div>
+</body>
+</html>
