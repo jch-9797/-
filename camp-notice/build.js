@@ -217,8 +217,109 @@ function message(c) {
   </div></body></html>`;
 }
 
+// 기존 학생용: 두 수업을 한 장에, 금액 없이 "지난달과 같은 금액" 안내
+function existing() {
+  const S = camps[0], U = camps[1];
+  const card = (c, rows, extra) => `
+    <section class="card">
+      <div class="photo"><img src="${img(c.image)}"><div class="badge" style="background:${c.color}">${c.day}</div></div>
+      <div class="body">
+        <h2>${c.day} <em style="color:${c.color}">「${c.name}」</em></h2>
+        <p class="tagline">${c.tagline}</p>
+        ${extra}
+        <ul>${rows.map((r) => `<li style="--c:${c.color}">${r}</li>`).join('')}</ul>
+      </div>
+    </section>`;
+  const satExtra = `<div class="boxes">${S.steps.map(([n, t, tm]) => `
+    <div class="box" style="background:${S.soft}"><div class="n" style="color:${S.color}">${n}</div><div class="t">${t}</div><div class="tm" style="color:${S.dark}">${tm}</div></div>`).join('')}</div>`;
+  const sunExtra = `<div class="boxes">${U.dates.map(([d]) => `
+    <div class="box" style="background:${U.soft}"><div class="n" style="color:${U.color}">일요일</div><div class="t">${d}</div><div class="tm" style="color:${U.dark}">12:00~13:30</div></div>`).join('')}</div>`;
+  const satRows = [
+    '1회차는 아이들이 모두 모이면 바로 시작합니다. <b>12시 10분쯤 시작하는 경우도 있으니</b> 여유 있게 와 주세요.',
+    '<b>2회 모두 참석</b>해야 합니다. 1회차(계획)에 빠지면 다른 날 보강을 받아야 2회차에 참여할 수 있습니다.',
+    '2회차(실행)는 여러 학생이 함께 움직여 <b>개별 보강이 어렵습니다.</b> 그 달에 꼭 참석해 주세요.',
+    '공휴일 등이 겹치면 전체 일정을 옮기거나, 두 그룹으로 나누어 다른 날 진행할 수 있습니다.',
+  ];
+  const sunRows = [
+    '날짜마다 1회씩 따로 신청합니다. 원하는 날짜를 골라 알려 주세요.',
+    '5세~20세가 함께, 학교에서 공놀이를 하고 음식을 나누어 먹습니다.',
+    '작은 미션이 하나 있습니다. 일요일인 만큼 <b>무겁지 않게</b> 진행합니다.',
+  ];
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>${baseCss}
+  body { width: 1240px; background: #f7f2e9; }
+  .page { padding: 76px 80px 64px; }
+  .eyebrow { display: inline-block; font-size: 24px; font-weight: 700; color: #8a7f6c; border: 2px solid #cfc5b2; border-radius: 999px; padding: 8px 22px; }
+  h1 { font-size: 92px; font-weight: 800; letter-spacing: -0.03em; margin-top: 24px; line-height: 1.1; }
+  .thanks { margin-top: 30px; background: #fff; border-radius: 30px; padding: 34px 44px; font-size: 32px; line-height: 1.6; font-weight: 500; color: #45423c; }
+  .thanks b { font-weight: 800; color: #2b2a28; }
+  .card { background: #fff; border-radius: 36px; margin-top: 36px; overflow: hidden; }
+  .photo { height: 430px; position: relative; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge { position: absolute; left: 32px; top: 32px; color: #fff; font-size: 26px; font-weight: 700; padding: 10px 26px; border-radius: 999px; }
+  .body { padding: 40px 48px 46px; }
+  h2 { font-size: 60px; font-weight: 800; letter-spacing: -0.02em; }
+  h2 em { font-style: normal; }
+  .tagline { font-size: 29px; font-weight: 600; color: #6b6355; margin-top: 8px; }
+  .boxes { display: flex; gap: 18px; margin-top: 28px; }
+  .box { flex: 1; border-radius: 22px; padding: 22px 28px; }
+  .box .n { font-size: 24px; font-weight: 700; }
+  .box .t { font-size: 38px; font-weight: 800; margin-top: 4px; }
+  .box .tm { font-size: 32px; font-weight: 700; margin-top: 2px; }
+  ul { list-style: none; margin-top: 18px; }
+  li { position: relative; padding-left: 28px; font-size: 28px; line-height: 1.6; color: #45423c; margin-top: 10px; }
+  li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  li b { color: #2b2a28; }
+  .pay { margin-top: 40px; border-radius: 36px; background: #2b2a28; color: #fff; padding: 46px 52px; }
+  .fee { font-size: 40px; font-weight: 800; line-height: 1.4; }
+  .fee span { color: #f2d06b; }
+  .feenote { font-size: 27px; color: #cfc8ba; margin-top: 10px; line-height: 1.55; }
+  .acct { margin-top: 30px; padding-top: 28px; border-top: 2px solid #4a4843; display: flex; justify-content: space-between; align-items: center; }
+  .k { font-size: 24px; font-weight: 600; color: #bdb5a6; }
+  .bank { font-size: 42px; font-weight: 800; margin-top: 6px; }
+  .bank span { color: #f2d06b; margin-left: 10px; }
+  .holder { text-align: right; }
+  .holder b { display: block; font-size: 44px; font-weight: 800; margin-top: 6px; }
+  .pn { font-size: 29px; line-height: 1.6; color: #e9e4da; margin-top: 8px; }
+  .pn b { color: #f2d06b; font-weight: 800; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #f2d06b; margin-right: 16px; vertical-align: middle; }
+  .notes { margin-top: 24px; }
+  .contact { margin-top: 28px; background: #fff; border-radius: 28px; padding: 30px 52px; display: flex; justify-content: space-between; align-items: center; }
+  .contact .k { color: #8a7f6c; font-size: 28px; font-weight: 700; }
+  .contact b { font-size: 44px; font-weight: 800; }
+  </style></head><body><div class="page">
+    <div class="eyebrow">함께해 주시는 가정께</div>
+    <h1>${MONTH} 수업 안내</h1>
+    <div class="thanks"><b>늘 믿고 함께해 주셔서 진심으로 감사드립니다.</b><br>${MONTH} 토요일·일요일 수업 일정을 안내드립니다.</div>
+    ${card(S, satRows, satExtra)}
+    ${card(U, sunRows, sunExtra)}
+    <section class="pay">
+      <div class="fee">회비는 <span>지난달과 같은 금액</span>으로<br>입금해 주세요.</div>
+      <div class="feenote">그동안 각 가정의 상황에 맞춰 정해 온 회비 그대로 입금해 주시면 됩니다.</div>
+      <div class="acct">
+        <div><div class="k">입금 계좌</div><div class="bank">카카오뱅크 <span>${ACCOUNT}</span></div></div>
+        <div class="holder"><div class="k">예금주</div><b>드러나다</b></div>
+      </div>
+      <div class="notes">
+        <div class="pn"><span class="dot"></span>입금자명은 <b>아이 이름</b>으로 해 주세요.</div>
+        <div class="pn"><span class="dot"></span><b>입금이 확인되어야 등록이 완료됩니다.</b></div>
+      </div>
+    </section>
+    <section class="contact"><span class="k">문의</span><b>${CONTACT}</b></section>
+  </div></body></html>`;
+}
+
 (async () => {
   for (const f of fs.readdirSync(__dirname)) if (f.endsWith('.png')) fs.unlinkSync(path.join(__dirname, f));
+  {
+    const b = await chromium.launch();
+    const page = await b.newPage({ viewport: { width: 1240, height: 800 } });
+    await page.setContent(existing(), { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const out = path.join(__dirname, `${MONTH}_수업안내_기존학생.png`);
+    await page.screenshot({ path: out, fullPage: true });
+    console.log('saved', out);
+    await b.close();
+  }
   const browser = await chromium.launch();
   for (const c of camps) {
     for (const [kind, fn, width] of [['안내문', poster, 1240], ['안내문자', message, 1080]]) {
