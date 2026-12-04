@@ -104,6 +104,7 @@ function poster(c) {
   .price { text-align: right; flex: none; }
   .price b { font-size: 72px; font-weight: 800; color: ${c.color}; letter-spacing: -0.02em; }
   .price small { display: block; font-size: 26px; font-weight: 600; color: #6b6355; margin-top: 4px; }
+  .sorry { margin-top: 40px; font-size: 29px; font-weight: 600; color: #6b6355; background: #efe8db; border-radius: 22px; padding: 22px 32px; }
   .card { background: #fff; border-radius: 36px; margin-top: 48px; padding: 48px 52px 50px; }
   .lead { font-size: 34px; font-weight: 600; line-height: 1.55; }
   .steps, .dates { display: flex; gap: 20px; margin-top: 30px; }
@@ -202,7 +203,7 @@ function message(c) {
       <img src="${img(c.image)}">
       <div class="txt">
         <div class="title">[${MONTH} ${c.day} 「${c.name}」 안내]</div>
-        안녕하세요, ${MONTH} ${c.day} 안내드립니다.
+        안녕하세요. ${MONTH} 안내가 늦어져 죄송합니다.<br>${MONTH} ${c.day} 일정을 안내드립니다.
         ${lines}
         <div class="pay">
           <div class="k">입금 계좌</div>
