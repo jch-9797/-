@@ -16,14 +16,14 @@ const sunCommon = (price, who) => ({
   ...SUN,
   day: '일요일 캠프', name: '공존',
   tagline: '5세부터 20세까지, 함께 어울리는 통합 수업',
-  price, priceNote: who ? `1회 · ${who}` : '1회 (2시간 연강)',
+  price, priceNote: who ? `1회 · ${who}` : '1회',
   badge: who ? `일요일 캠프 · ${who}` : '일요일 캠프',
   lead: ['게으름에서 멀어지는 통합 수업입니다.', '5세부터 20세까지 한자리에서 함께합니다.'],
   datesTitle: `${MONTH} 일정`,
-  dates: [['12월 6일', '일요일'], ['12월 20일', '일요일']],
+  dates: [['12월 6일', '일요일 12:00~13:30'], ['12월 20일', '일요일 12:00~13:30']],
   datesNote: '날짜마다 1회씩 따로 신청합니다. 원하는 날짜를 골라 신청해 주세요.',
   steps: [],
-  tags: ['2시간 연강', '5~20세', '공놀이', '음식 나눠 먹기', '작은 미션 1개'],
+  tags: ['12:00~13:30', '5~20세', '공놀이', '음식 나눠 먹기', '작은 미션 1개'],
   rulesTitle: '수업 안내',
   rules: [
     "'공존'을 키워드로, 서로 다른 나이의 아이들이 함께 지냅니다.",
@@ -35,8 +35,9 @@ const sunCommon = (price, who) => ({
     ['sec', '일요일 캠프 「공존」', `1회 ${price}`],
     ...(who ? [['row', `<b>${who}</b> 참가비 안내입니다.`]] : []),
     ['row', '일정: <b>12월 6일(일), 12월 20일(일)</b>'],
+    ['row', '시간: <b>12:00~13:30</b>'],
     ['row', '날짜마다 1회씩 따로 신청합니다. 원하는 날짜를 골라 신청해 주세요. (두 날 모두 참여 시 2회분)'],
-    ['row', "2시간 연강. '공존'을 키워드로, 게으름에서 멀어지는 통합 수업입니다."],
+    ['row', "'공존'을 키워드로, 게으름에서 멀어지는 통합 수업입니다."],
     ['row', '5세~20세가 함께, 학교에서 공놀이를 하고 음식을 나누어 먹습니다.'],
     ['row', '작은 미션이 하나 있습니다. 일요일인 만큼 무겁지 않게 진행합니다.'],
   ],
@@ -51,10 +52,11 @@ const camps = [
     price: '20만 원', priceNote: '2회 과정',
     lead: ['한곳에 머물지 않는 수업입니다.', '또래와 이야기를 나누며 함께 떠나는 여행 수업입니다.'],
     datesTitle: '', dates: [], datesNote: '',
-    steps: [['1회차 · 12월 5일(토)', '계획 수업'], ['2회차 · 12월 19일(토)', '계획 실행']],
+    steps: [['1회차 · 12월 5일(토)', '계획 수업', '12:30~13:20'], ['2회차 · 12월 19일(토)', '계획 실행', '12:30~17:30']],
     tags: [],
     rulesTitle: '참석 안내',
     rules: [
+      '1회차는 아이들이 모두 모이면 바로 시작합니다. <b>12시 10분쯤 시작하는 경우도 있으니</b> 여유 있게 와 주세요.',
       '<b>2회 모두 참석</b>해야 합니다.',
       '1회차(계획)에 빠지면 <b>다른 날 보강</b>을 받아야 2회차에 참여할 수 있습니다.',
       '2회차(실행)는 여러 학생이 함께 움직여 <b>개별 보강이 어렵습니다.</b> 그 달에 꼭 참석해 주세요.',
@@ -64,8 +66,9 @@ const camps = [
     ],
     msg: [
       ['sec', '토요일 캠프 「실행」', '2회 · 총 20만 원'],
-      ['row', '1회차 <b>12월 5일(토)</b> 계획 수업'],
-      ['row', '2회차 <b>12월 19일(토)</b> 계획 실행'],
+      ['row', '1회차 <b>12월 5일(토) 12:30~13:20</b> 계획 수업'],
+      ['row', '2회차 <b>12월 19일(토) 12:30~17:30</b> 계획 실행'],
+      ['row', '1회차는 아이들이 모두 모이면 바로 시작합니다. 12시 10분쯤 시작하는 경우도 있으니 여유 있게 와 주세요.'],
       ['row', '한곳에 머물지 않는 수업입니다. 또래와 이야기를 나누며 함께 떠나는 여행 수업입니다.'],
       ['row', '멀리 가는 캠프라 <b>혼자 버스를 탈 수 있는 초등 고학년부터</b> 참여할 수 있습니다.'],
       ['note', '※ 참석 안내'],
@@ -107,8 +110,9 @@ function poster(c) {
   .step, .date { flex: 1; border-radius: 22px; padding: 26px 30px; background: ${c.soft}; }
   .step .n { font-size: 26px; font-weight: 700; color: ${c.color}; }
   .step .t { font-size: 40px; font-weight: 800; margin-top: 6px; }
+  .step .tm { font-size: 34px; font-weight: 700; color: ${c.dark}; margin-top: 4px; }
   .date .d { font-size: 46px; font-weight: 800; color: ${c.dark}; letter-spacing: -0.01em; }
-  .date .w { font-size: 26px; font-weight: 700; color: ${c.color}; margin-top: 2px; }
+  .date .w { font-size: 30px; font-weight: 700; color: ${c.color}; margin-top: 4px; }
   .dnote { font-size: 27px; color: #6b6355; margin-top: 16px; }
   .tags { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
   .tag { font-size: 28px; font-weight: 700; color: ${c.dark}; background: ${c.soft}; border-radius: 999px; padding: 12px 26px; }
@@ -141,7 +145,7 @@ function poster(c) {
     </div>
     <section class="card">
       <p class="lead">${c.lead.join('<br>')}</p>
-      ${c.steps.length ? `<div class="steps">${c.steps.map(([n, t]) => `<div class="step"><div class="n">${n}</div><div class="t">${t}</div></div>`).join('')}</div>` : ''}
+      ${c.steps.length ? `<div class="steps">${c.steps.map(([n, t, tm]) => `<div class="step"><div class="n">${n}</div><div class="t">${t}</div><div class="tm">${tm}</div></div>`).join('')}</div>` : ''}
       ${c.dates.length ? `<div class="label">${c.datesTitle}</div><div class="dates" style="margin-top:14px">${c.dates.map(([d, w]) => `<div class="date"><div class="d">${d}</div><div class="w">${w}</div></div>`).join('')}</div><p class="dnote">${c.datesNote}</p>` : ''}
       ${c.tags.length ? `<div class="tags">${c.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
       <div class="label">${c.rulesTitle}</div>
