@@ -23,23 +23,26 @@ const sunCommon = (price, who) => ({
   dates: [['12월 6일', '일요일 12:00~13:30'], ['12월 20일', '일요일 12:00~13:30']],
   datesNote: '날짜마다 1회씩 따로 신청합니다. 원하는 날짜를 골라 신청해 주세요.',
   steps: [],
-  tags: ['12:00~13:30', '5~20세', '공놀이', '음식 나눠 먹기', '작은 미션 1개'],
+  tags: ['12:00~13:30 연강', '5~20세', '공놀이', '음식 나눠 먹기', '작은 미션 1개'],
   rulesTitle: '수업 안내',
   rules: [
+    '<b>12:00~13:30, 쉬는 시간 없이 연강</b>으로 진행합니다.',
     "'공존'을 키워드로, 서로 다른 나이의 아이들이 함께 지냅니다.",
     '학교에서 공놀이를 하고, 음식을 나누어 먹습니다.',
     '작은 미션이 하나 있습니다. 일요일인 만큼 <b>무겁지 않게</b> 진행합니다.',
     `참가비는 <b>1회 ${price}</b>${who ? `(${who})` : ''}입니다. 두 날 모두 참여하면 2회분입니다.`,
+    '보강으로 참여하는 경우 <b>반드시 사전에 이야기가 되어야</b> 합니다.',
   ],
   msg: [
     ['sec', '일요일 캠프 「공존」', `1회 ${price}`],
     ...(who ? [['row', `<b>${who}</b> 참가비 안내입니다.`]] : []),
     ['row', '일정: <b>12월 6일(일), 12월 20일(일)</b>'],
-    ['row', '시간: <b>12:00~13:30</b>'],
+    ['row', '시간: <b>12:00~13:30 (쉬는 시간 없이 연강)</b>'],
     ['row', '날짜마다 1회씩 따로 신청합니다. 원하는 날짜를 골라 신청해 주세요. (두 날 모두 참여 시 2회분)'],
     ['row', "'공존'을 키워드로, 게으름에서 멀어지는 통합 수업입니다."],
     ['row', '5세~20세가 함께, 학교에서 공놀이를 하고 음식을 나누어 먹습니다.'],
     ['row', '작은 미션이 하나 있습니다. 일요일인 만큼 무겁지 않게 진행합니다.'],
+    ['row', '보강으로 참여하는 경우 <b>반드시 사전에 이야기가 되어야</b> 합니다.'],
   ],
 });
 
@@ -233,7 +236,7 @@ function existing() {
   const satExtra = `<div class="boxes">${S.steps.map(([n, t, tm]) => `
     <div class="box" style="background:${S.soft}"><div class="n" style="color:${S.color}">${n}</div><div class="t">${t}</div><div class="tm" style="color:${S.dark}">${tm}</div></div>`).join('')}</div>`;
   const sunExtra = `<div class="boxes">${U.dates.map(([d]) => `
-    <div class="box" style="background:${U.soft}"><div class="n" style="color:${U.color}">일요일</div><div class="t">${d}</div><div class="tm" style="color:${U.dark}">12:00~13:30</div></div>`).join('')}</div>`;
+    <div class="box" style="background:${U.soft}"><div class="n" style="color:${U.color}">일요일</div><div class="t">${d}</div><div class="tm" style="color:${U.dark}">12:00~13:30 연강</div></div>`).join('')}</div>`;
   const satRows = [
     '1회차는 아이들이 모두 모이면 바로 시작합니다. <b>12시 10분쯤 시작하는 경우도 있으니</b> 여유 있게 와 주세요.',
     '<b>2회 모두 참석</b>해야 합니다. 1회차(계획)에 빠지면 다른 날 보강을 받아야 2회차에 참여할 수 있습니다.',
@@ -241,9 +244,11 @@ function existing() {
     '공휴일 등이 겹치면 전체 일정을 옮기거나, 두 그룹으로 나누어 다른 날 진행할 수 있습니다.',
   ];
   const sunRows = [
+    '<b>쉬는 시간 없이 연강</b>으로 진행합니다.',
     '날짜마다 1회씩 따로 신청합니다. 원하는 날짜를 골라 알려 주세요.',
     '5세~20세가 함께, 학교에서 공놀이를 하고 음식을 나누어 먹습니다.',
     '작은 미션이 하나 있습니다. 일요일인 만큼 <b>무겁지 않게</b> 진행합니다.',
+    '보강으로 참여하는 경우 <b>반드시 사전에 이야기가 되어야</b> 합니다.',
   ];
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>${baseCss}
   body { width: 1240px; background: #f7f2e9; }
