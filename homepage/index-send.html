@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실전사회성 지창훈 | 교실 밖, 진짜 상황에서 연습하는 사회성</title>
+<meta name="description" content="실전사회성 지창훈. 교실 밖, 진짜 상황에서 연습하는 사회성. 임상 경력 15년 지창훈 센터장의 심리사회성 수업. 대구 수성구 참사람발달치유센터.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F2EA;          /* 따뜻한 미색 */
+    --surface:#FFFDF9;     /* 카드 바탕 */
+    --sand:#EDE4D6;        /* 구분 면 */
+    --ink:#3A322B;         /* 본문 */
+    --muted:#6E6258;       /* 보조 글 */
+    --clay:#A65733;        /* 포인트(변화구 곡선) */
+    --clay-soft:#E9CDBB;
+    --sage:#5F6F56;        /* 보조 포인트 */
+    --line:#DDD2C3;
+    --radius:18px;
+    --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --serif:"Noto Serif KR","AppleMyungjo","Batang",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--bg);
+    font-size:17px;line-height:1.75;word-break:keep-all;
+    padding-bottom:76px; /* 모바일 하단 문의 바 */
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 22px}
+  section{padding:76px 0}
+  .eyebrow{
+    font-size:13px;letter-spacing:.14em;color:var(--sage);font-weight:700;
+    margin-bottom:14px;
+  }
+  h2{
+    font-family:var(--serif);font-weight:700;font-size:27px;line-height:1.45;
+    margin-bottom:18px;
+  }
+  .lead{color:var(--muted);max-width:34em}
+
+  /* 확인 필요 표시 */
+  .tbd{
+    display:inline-block;font-size:.82em;font-weight:500;line-height:1.5;
+    color:#7A4A12;background:#FFF1C9;border:1px dashed #D9A93A;
+    border-radius:6px;padding:1px 7px;margin:2px 0;
+  }
+
+  /* 사진 자리 */
+  .photo{
+    border:1.5px dashed var(--line);border-radius:var(--radius);
+    background:repeating-linear-gradient(135deg,#F3ECE1 0 12px,#F0E8DC 12px 24px);
+    color:var(--muted);font-size:14px;line-height:1.6;
+    padding:22px 20px;min-height:150px;
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+  }
+  .photo b{color:var(--ink);font-size:13px;letter-spacing:.06em}
+
+  /* 상단 바 */
+  .topbar{
+    position:sticky;top:0;z-index:20;background:rgba(247,242,234,.92);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border-bottom:1px solid transparent;
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:17px;text-decoration:none}
+  .topbar nav{display:none}
+  .topbar nav a{text-decoration:none;font-size:15px;color:var(--muted);margin-left:22px}
+  .topbar nav a:hover{color:var(--ink)}
+  .top-cta{
+    font-size:14px;font-weight:700;text-decoration:none;color:var(--clay);
+    border:1.5px solid var(--clay);border-radius:999px;padding:6px 14px;
+  }
+
+  /* 1. 첫 화면 */
+  .hero{padding:56px 0 64px;overflow:hidden}
+  .hero .tagline{font-size:15px;color:var(--sage);font-weight:700;margin-bottom:18px}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;font-size:40px;line-height:1.3;
+    letter-spacing:-.01em;
+  }
+  .hero .motto{
+    font-family:var(--serif);font-size:21px;line-height:1.7;margin-top:22px;
+    color:var(--ink);
+  }
+  .hero .motto .q{color:var(--clay)}
+  .curve{display:block;width:100%;height:auto;margin:30px 0 10px;overflow:visible}
+  .curve .path{
+    fill:none;stroke:var(--clay);stroke-width:2.2;stroke-linecap:round;
+    stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.2s .3s ease-out forwards;
+  }
+  .curve .straight{fill:none;stroke:var(--line);stroke-width:1.6;stroke-dasharray:4 7}
+  .curve .ball{opacity:0;animation:fade .6s 2.2s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    .curve .path{animation:none;stroke-dashoffset:0}
+    .curve .ball{animation:none;opacity:1}
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--clay);color:#fff;text-decoration:none;font-weight:700;
+    font-size:17px;padding:15px 28px;border-radius:999px;min-height:52px;
+  }
+  .btn:hover{background:#8F4A2A}
+  .btn.ghost{background:transparent;color:var(--clay);border:1.5px solid var(--clay)}
+  .btn.ghost:hover{background:#F3E3D8}
+  .hero .sign{margin-top:22px;font-size:14px;color:var(--muted)}
+
+  /* 2. 이런 아이에게 */
+  .scenes{display:grid;gap:14px;margin-top:28px}
+  .scene{
+    background:var(--surface);border-radius:var(--radius);padding:24px 22px;
+    border:1px solid var(--line);
+  }
+  .scene .num{font-family:var(--serif);color:var(--clay);font-size:15px;margin-bottom:8px}
+  .after{margin-top:30px;font-family:var(--serif);font-size:19px;line-height:1.75}
+
+  /* 3. 실전사회성이란 */
+  .bg-sand{background:var(--sand)}
+  .ideas{display:grid;gap:16px;margin-top:30px}
+  .idea{background:var(--surface);border-radius:var(--radius);padding:26px 22px}
+  .idea svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto 18px}
+  .idea h3{font-family:var(--serif);font-size:21px;margin-bottom:8px}
+  .idea h3 small{font-family:var(--sans);font-size:13px;color:var(--sage);font-weight:700;margin-left:6px;letter-spacing:.06em}
+  .idea p+p{margin-top:8px}
+  .frame-note{
+    margin-top:22px;border-left:3px solid var(--clay);padding:6px 0 6px 18px;
+  }
+  .frame-note strong{font-family:var(--serif);font-size:19px;display:block;margin-bottom:4px}
+
+  /* 4. 프로그램 */
+  .programs{display:grid;gap:16px;margin-top:30px}
+  .program{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;display:flex;flex-direction:column;
+  }
+  .program .tag{
+    align-self:flex-start;font-size:13px;font-weight:700;color:var(--sage);
+    background:#E6EBDF;border-radius:999px;padding:3px 12px;margin-bottom:14px;
+  }
+  .program h3{font-family:var(--serif);font-size:21px;line-height:1.45;margin-bottom:10px}
+  .program.feature{border:1.5px solid var(--clay);background:#FFF9F4}
+  .program.feature .tag{color:var(--clay);background:#F6E3D6}
+  .program .sub{font-family:var(--serif);color:var(--clay);font-size:17px;margin:-4px 0 10px}
+  .program ul{list-style:none;margin-top:10px}
+  .program li{padding-left:16px;position:relative;margin-top:4px}
+  .program li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--clay-soft)}
+  .meta{margin-top:26px;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:700;margin-right:6px}
+
+  /* 5. 1:5의 하루 */
+  .plan-step{
+    margin-top:28px;background:var(--surface);border-radius:var(--radius);
+    padding:24px 22px;display:grid;gap:16px;
+  }
+  .plan-step .wk{font-weight:700;color:var(--sage);font-size:14px;letter-spacing:.06em}
+  .plan-step h3{font-family:var(--serif);font-size:20px;margin:2px 0 6px}
+  .day-head{margin-top:36px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .day-head .wk{font-weight:700;color:var(--sage);font-size:14px;letter-spacing:.06em}
+  .day-head h3{font-family:var(--serif);font-size:20px}
+  .timeline{list-style:none;margin-top:18px;position:relative}
+  .timeline::before{
+    content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line);
+  }
+  .timeline li{position:relative;padding-left:46px;margin-bottom:26px}
+  .timeline li::before{
+    content:"";position:absolute;left:8px;top:6px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--clay);
+  }
+  .timeline li.edge::before{background:var(--clay)}
+  .timeline .time{font-weight:700;font-size:15px;color:var(--clay)}
+  .timeline h4{font-family:var(--serif);font-size:19px;margin:2px 0 4px}
+  .timeline .photo{margin-top:12px;min-height:120px}
+
+  /* 6. 센터장 */
+  .person{display:grid;gap:24px;margin-top:28px;align-items:start}
+  .person .photo{min-height:240px}
+  .person dl{display:grid;gap:10px;margin-top:6px}
+  .person dt{font-size:13px;color:var(--sage);font-weight:700;letter-spacing:.06em}
+  .person dd{font-size:18px;margin-bottom:6px}
+  .person .note{margin-top:18px;color:var(--muted)}
+
+  /* 7. 상담 흐름 */
+  .steps{list-style:none;display:grid;gap:14px;margin-top:28px;counter-reset:s}
+  .steps li{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 22px 74px;position:relative;counter-increment:s;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:22px;top:22px;width:36px;height:36px;border-radius:50%;
+    background:var(--clay);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .steps h3{font-family:var(--serif);font-size:20px;margin-bottom:2px}
+  .steps-cta{margin-top:30px}
+
+  /* 8. 블로그·SNS */
+  .links{display:grid;gap:12px;margin-top:26px}
+  .link-card{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;text-decoration:none;
+  }
+  .link-card .t{font-weight:700;font-size:18px}
+  .link-card .arrow{color:var(--clay);font-size:20px}
+
+  /* 9. 오시는 길 */
+  .visit{display:grid;gap:22px;margin-top:28px}
+  .info{background:var(--surface);border-radius:var(--radius);padding:24px 22px}
+  .info dl{display:grid;gap:4px}
+  .info dt{font-size:13px;color:var(--sage);font-weight:700;letter-spacing:.06em;margin-top:12px}
+  .info dt:first-child{margin-top:0}
+  .info dd{font-size:17px}
+  .info .tel{font-size:24px;font-weight:700;color:var(--clay);text-decoration:none;letter-spacing:.02em}
+  .info .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .visit .photo{min-height:220px}
+
+  footer{padding:48px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .sig{font-family:var(--serif);color:var(--ink);font-size:16px;line-height:1.9}
+
+  /* 모바일 하단 문의 바 */
+  .callbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(255,253,249,.97);border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;
+  }
+  .callbar a{flex:1;min-height:50px;font-size:16px;padding:12px 10px}
+
+  /* 태블릿·데스크톱 */
+  @media (min-width:760px){
+    body{font-size:18px;padding-bottom:0}
+    .callbar{display:none}
+    .topbar nav{display:block}
+    section{padding:110px 0}
+    h2{font-size:34px}
+    .hero{padding:90px 0 100px}
+    .hero h1{font-size:60px}
+    .hero .motto{font-size:28px}
+    .curve{max-width:640px;margin:40px 0 18px}
+    .scenes,.ideas,.programs{grid-template-columns:repeat(3,1fr)}
+    .plan-step{padding:32px}
+        .timeline .photo{margin-top:0}
+    .person{max-width:640px}
+    .steps{grid-template-columns:repeat(3,1fr)}
+        .visit{max-width:640px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">실전사회성 지창훈</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about">실전사회성이란</a>
+      <a href="#programs">프로그램</a>
+      <a href="#person">센터장 소개</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a class="top-cta" href="#contact">문의</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. 첫 화면 -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="tagline">교실 밖, 진짜 상황에서 연습하는 사회성</p>
+      <h1>실전사회성<br>지창훈</h1>
+      <p class="motto"><span class="q">“</span>더 많이 아는 아이보다,<br>잘 망설일 줄 아는 아이로<span class="q">”</span></p>
+
+      <!-- 디자인 포인트: 변화구 곡선 -->
+      <svg class="curve" viewBox="0 0 600 150" aria-hidden="true">
+        <path class="straight" d="M10 130 L560 130"/>
+        <path class="path" d="M10 130 C 220 132, 400 120, 560 34"/>
+        <g class="ball" transform="translate(560 34)">
+          <circle r="11" fill="#FFFDF9" stroke="#A65733" stroke-width="2"/>
+          <path d="M-5 -9 C -1 -3, -1 3, -5 9 M5 -9 C 1 -3, 1 3, 5 9" fill="none" stroke="#A65733" stroke-width="1.4"/>
+        </g>
+      </svg>
+
+      <a class="btn" href="#contact">초기 면접 문의</a>
+      <p class="sign">임상 경력 15년 · 참사람발달치유센터</p>
+    </div>
+  </section>
+
+  <!-- 2. 이런 아이에게 -->
+  <section class="bg-sand" id="for">
+    <div class="wrap">
+      <p class="eyebrow">이런 아이에게</p>
+      <h2>혹시, 우리 아이 이야기인가요</h2>
+      <div class="scenes">
+        <div class="scene">
+          <p class="num">하나</p>
+          <p>한 명과는 곧잘 이야기합니다. 그런데 친구 셋이 한꺼번에 말을 걸면, 누구 말부터 들어야 할지 몰라 조용해집니다.</p>
+        </div>
+        <div class="scene">
+          <p class="num">둘</p>
+          <p>“장난이야”라는 말과 친구의 표정이 다를 때, 어느 쪽을 믿어야 할지 몰라 멈칫합니다.</p>
+        </div>
+        <div class="scene">
+          <p class="num">셋</p>
+          <p>집에서는 대답을 척척 합니다. 그런데 식당에서 주문하거나 길을 물어야 할 때는 한 걸음 뒤로 물러섭니다.</p>
+        </div>
+      </div>
+      <p class="after">곧게 오는 말은 잘 받는 아이들입니다.<br>어려운 건, 휘어서 오는 말입니다.</p>
+    </div>
+  </section>
+
+  <!-- 3. 실전사회성이란 -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow">실전사회성이란</p>
+      <h2>세 가지 생각으로 수업합니다</h2>
+      <div class="ideas">
+
+        <article class="idea">
+          <svg viewBox="0 0 260 120" aria-hidden="true">
+            <path d="M14 96 L236 96" fill="none" stroke="#C9BCAB" stroke-width="2" stroke-dasharray="4 7"/>
+            <path d="M14 96 C 110 98, 180 88, 236 30" fill="none" stroke="#A65733" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="236" cy="96" r="6" fill="#C9BCAB"/>
+            <circle cx="236" cy="30" r="8" fill="#FFFDF9" stroke="#A65733" stroke-width="2"/>
+            <text x="150" y="116" font-size="11" fill="#6E6258" font-family="sans-serif">직구</text>
+            <text x="168" y="44" font-size="11" fill="#A65733" font-family="sans-serif">변화구</text>
+          </svg>
+          <h3>변화구<small>CURVE</small></h3>
+          <p>곧게 오는 말은 잘 받습니다. 어려운 건 휘어서 오는 말, 여러 개가 한꺼번에 오는 말과 분위기입니다.</p>
+          <p>수업에서는 변수를 너무 많이 주지 않습니다. 적절한 변화구만 던집니다. 아이는 직접 겪고, 다시 고릅니다.</p>
+        </article>
+
+        <article class="idea">
+          <svg viewBox="0 0 260 120" aria-hidden="true">
+            <path d="M20 64 L112 64" fill="none" stroke="#5F6F56" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M112 64 C 150 64, 170 30, 236 28" fill="none" stroke="#C9BCAB" stroke-width="2" stroke-dasharray="4 7"/>
+            <path d="M112 64 C 150 64, 170 98, 236 100" fill="none" stroke="#C9BCAB" stroke-width="2" stroke-dasharray="4 7"/>
+            <path d="M112 64 L236 64" fill="none" stroke="#C9BCAB" stroke-width="2" stroke-dasharray="4 7"/>
+            <circle cx="112" cy="64" r="9" fill="#FFFDF9" stroke="#5F6F56" stroke-width="2"/>
+            <circle cx="98" cy="40" r="2.5" fill="#A65733"/><circle cx="108" cy="36" r="2.5" fill="#A65733"/><circle cx="118" cy="40" r="2.5" fill="#A65733"/>
+          </svg>
+          <h3>망설임<small>PAUSE</small></h3>
+          <p>정답을 빨리 아는 것보다 중요한 게 있습니다.</p>
+          <p>자기 경험 속에서 머뭇거리며 고르는 힘. 그것이 사람다움이라고 생각합니다.</p>
+        </article>
+
+        <article class="idea">
+          <svg viewBox="0 0 260 120" aria-hidden="true">
+            <path d="M20 104 C 70 104, 60 70, 110 70 S 150 100, 180 70 S 200 30, 232 30" fill="none" stroke="#A65733" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 104 L232 104" fill="none" stroke="#C9BCAB" stroke-width="2" stroke-dasharray="4 7"/>
+            <circle cx="20" cy="104" r="5" fill="#A65733"/>
+            <path d="M232 30 L232 6 L252 13 L232 20" fill="#5F6F56"/>
+          </svg>
+          <h3>실전<small>REAL</small></h3>
+          <p>쉬워서 간 곳보다, 찾다가 결국 도착한 곳에서 아이는 자랍니다.</p>
+          <p>그래서 교실 밖, 진짜 상황으로 나갑니다.</p>
+        </article>
+
+      </div>
+
+      <div class="frame-note">
+        <strong>틀은 치료사가, 그 안의 길은 아이가</strong>
+        <p>큰 틀은 치료사가 정합니다. 그 안에서 할 일은 아이들이 스스로 찾습니다. 그리고 자기가 한 것을 자기 말로 설명합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 프로그램 -->
+  <section class="bg-sand" id="programs">
+    <div class="wrap">
+      <p class="eyebrow">프로그램</p>
+      <h2>수업은 세 가지입니다</h2>
+      <div class="programs">
+
+        <article class="program">
+          <span class="tag">1:1</span>
+          <h3>1:1 심리사회성 수업</h3>
+          <p>치료사와 아이가 일대일로 만나는 수업입니다.</p>
+        </article>
+
+        <article class="program">
+          <span class="tag">1:2 · 그룹</span>
+          <h3>1:2·그룹 심리사회성 수업</h3>
+          <p>또래와 함께하는 수업입니다. 말이 둘, 셋으로 늘어나는 자리에서 연습합니다.</p>
+        </article>
+
+        <article class="program feature">
+          <span class="tag">1:5 · 실전</span>
+          <h3>실전사회성 1:5</h3>
+          <p class="sub">“1시간 계획, 5시간 실행”</p>
+          <p>치료사 1명과 아이 5명이 함께합니다.</p>
+          <ul>
+            <li>한 달 1주차: 1시간 동안 아이들이 직접 계획합니다.</li>
+            <li>3주차: 5시간(12~17시) 동안 센터 밖에서 실행합니다.</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <div class="meta">
+        <p><b>대상</b>일반·경계선·발달장애 아동·청소년</p>
+        <p><b>시작</b>초기 면접 → 초기 상담 → 수업</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 1:5 실전사회성의 하루 -->
+  <section id="day">
+    <div class="wrap">
+      <p class="eyebrow">1:5 실전사회성의 하루</p>
+      <h2>계획은 아이들이 세우고,<br>하루는 아이들이 겪습니다</h2>
+      <p class="lead">아래는 한 예입니다.</p>
+
+      <div class="plan-step">
+        <div>
+          <p class="wk">1주차 · 1시간</p>
+          <h3>계획하기</h3>
+          <p>아이들이 직접 계획합니다. 큰 틀은 치료사가 정하고, 그 안에서 할 일은 아이들이 찾습니다.</p>
+        </div>
+      </div>
+
+      <div class="day-head">
+        <p class="wk">3주차 · 5시간</p>
+        <h3>실행하기</h3>
+      </div>
+
+      <ol class="timeline">
+        <li class="edge">
+          <div>
+            <p class="time">12:00</p>
+            <h4>출발</h4>
+            <p>센터 밖으로 나섭니다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>지하철반·버스팀으로 이동</h4>
+            <p>두 팀으로 나뉘어 이동합니다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>서점에서 각자 책 사기</h4>
+            <p>책은 각자 고르고, 각자 삽니다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>식당 직접 찾기</h4>
+            <p>갈 식당은 아이들이 직접 찾습니다.</p>
+          </div>
+        </li>
+        <li class="edge">
+          <div>
+            <p class="time">~ 17:00</p>
+            <h4>책 이야기로 마무리</h4>
+            <p>그날 산 책 이야기를 나누며 하루를 닫습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. 지창훈 센터장 소개 -->
+  <section class="bg-sand" id="person">
+    <div class="wrap">
+      <p class="eyebrow">사람</p>
+      <h2>지창훈 센터장</h2>
+      <div class="person">
+        <div>
+          <dl>
+            <dt>임상 경력</dt>
+            <dd>15년</dd>
+            <dt>전문 분야</dt>
+            <dd>심리 · 사회성 · 발달재활</dd>
+            <dt>수업 장소</dt>
+            <dd>참사람발달치유센터</dd>
+          </dl>
+          <p class="note">더 많이 아는 아이보다, 잘 망설일 줄 아는 아이로.<br>큰 틀을 정하고, 그 안의 길은 아이에게 맡깁니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 상담 흐름 -->
+  <section id="flow">
+    <div class="wrap">
+      <p class="eyebrow">상담 흐름</p>
+      <h2>세 단계로 시작합니다</h2>
+      <ol class="steps">
+        <li>
+          <h3>초기 면접</h3>
+          <p>문의 후 날짜를 정해 처음 만납니다.</p>
+        </li>
+        <li>
+          <h3>초기 상담</h3>
+          <p>아이에게 맞는 수업을 함께 정합니다.</p>
+        </li>
+        <li>
+          <h3>수업</h3>
+          <p>정한 수업으로 시작합니다.</p>
+        </li>
+      </ol>
+      <div class="steps-cta"><a class="btn" href="#contact">초기 면접 문의</a></div>
+    </div>
+  </section>
+
+  <!-- 9. 오시는 길·문의 -->
+  <section id="visit">
+    <div class="wrap" id="contact">
+      <p class="eyebrow">오시는 길 · 문의</p>
+      <h2>수업은 참사람발달치유센터에서 열립니다</h2>
+      <div class="visit">
+        <div class="info">
+          <dl>
+            <dt>문의</dt>
+            <dd><a class="tel" href="tel:0532675666">053-267-5666</a></dd>
+            <dt>주소</dt>
+            <dd>대구 수성구 만촌로8길 32<br>참사람발달치유센터</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="tel:0532675666">전화로 초기 면접 문의</a>
+            <a class="btn ghost" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EB%A7%8C%EC%B4%8C%EB%A1%9C8%EA%B8%B8%2032" target="_blank" rel="noopener">지도에서 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">실전사회성 지창훈<br>임상 경력 15년<br>참사람발달치유센터</p>
+    <p style="margin-top:14px">대구 수성구 만촌로8길 32 · 053-267-5666</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn" href="tel:0532675666">초기 면접 문의 · 053-267-5666</a>
+</div>
+
+</body>
+</html>
